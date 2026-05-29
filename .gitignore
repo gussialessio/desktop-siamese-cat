@@ -1,0 +1,13 @@
+# PyInstaller
+dist/
+build/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime data
+.cat_pids
+tasks.json
+pomodoro.json

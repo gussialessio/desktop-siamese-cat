@@ -8,7 +8,9 @@ import os
 import subprocess
 import sys
 
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+# PyInstaller --windowed 模式下 sys.stdout 为 None，需要保护
+if sys.stdout is not None:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # ── 高 DPI 感知：必须在 tkinter 创建窗口前调用 ──
 try:
@@ -138,8 +140,10 @@ class DesktopCatApp:
         self.root.bind('<Control-t>', lambda e: self.task_panel.show())
         self.root.bind('<Control-p>', lambda e: self.pomodoro.show())
         self.root.bind('<Escape>', lambda e: self._hide_all())
+        self.root.bind('<Control-q>', lambda e: self.root.destroy())
 
-        print(f'Tkinter Desktop Cat ready ({self.screen_w}x{self.screen_h})')
+        if sys.stdout is not None:
+            print(f'Tkinter Desktop Cat ready ({self.screen_w}x{self.screen_h})')
 
     def _bind_events(self):
         self.canvas.bind('<Button-1>', self._on_mouse_down)

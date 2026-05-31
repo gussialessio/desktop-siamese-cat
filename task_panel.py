@@ -5,6 +5,7 @@
 
 import json
 import math
+import os
 import tkinter as tk
 from datetime import datetime
 from PIL import Image, ImageDraw, ImageTk
